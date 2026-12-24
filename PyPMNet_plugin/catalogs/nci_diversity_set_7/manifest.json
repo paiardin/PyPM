@@ -1,0 +1,79 @@
+{
+  "manifest_version": 1,
+  "id": "nci_diversity_set_7",
+  "name": "NCI Diversity Set VII",
+  "version": "VII (plates 4907-4926, 2024), 10 conformers",
+  "description": "The NCI/DTP Diversity Set VII: one representative per chemical family, chosen by pharmacophore diversity from the ~140,000-compound DTP open repository. Prepared by the plugin from the official 2D SDF: 10 ETKDG conformers per molecule, salts stripped, unspecified stereocentres enumerated (up to 16 isomers), named by NSC number. 1580 of the 1581 compounds as 2662 molecules (compounds with more unspecified stereo elements than the 16-isomer cap were first kept as one mixed ensemble, then split by stereochemistry when the catalogue was prepared in place); NSC 153365 could not be embedded in 3D and the two NSC 48388 isomers hold a single conformer. 36 compounds beyond the 16-isomer cap are stored as mixed-stereo ensembles that a screening splits into 291 stereo-defined molecules and tops up (about 2-3 minutes, once).",
+  "license": "US Government work (NCI/DTP), no stated restriction; structures as assigned by the originator, not verified by DTP",
+  "source_url": "https://wiki.nci.nih.gov/spaces/NCIDTPdata/pages/160989212/Compound+Sets",
+  "citation": "NCI Developmental Therapeutics Program, Diversity Set VII (dtp.cancer.gov)",
+  "molecules": "molecules",
+  "total_molecules": 2662,
+  "needs_3d": 0,
+  "conformers_min": 1,
+  "conformers_max": 10,
+  "records": 24052,
+  "unparsed_records": 0,
+  "unsanitizable_records": 0,
+  "built": "2026-11-04",
+  "builder": "PyPMNet catalogs.py",
+  "source_files": 2407,
+  "sources": [
+    "NSC_100058_10R_15R_16R.sdf",
+    "NSC_100058_10R_15R_16S.sdf",
+    "NSC_100058_10R_15S_16R.sdf",
+    "NSC_100058_10R_15S_16S.sdf",
+    "NSC_100058_10S_15R_16R.sdf",
+    "NSC_100058_10S_15R_16S.sdf",
+    "NSC_100058_10S_15S_16R.sdf",
+    "NSC_100058_10S_15S_16S.sdf",
+    "NSC_100120.sdf",
+    "NSC_100708.sdf",
+    "NSC_100729.sdf",
+    "NSC_10091.sdf",
+    "NSC_100942.sdf",
+    "NSC_101266.sdf",
+    "NSC_101298.sdf",
+    "NSC_101345.sdf",
+    "NSC_1014_26R.sdf",
+    "NSC_1014_26S.sdf",
+    "NSC_101653.sdf",
+    "NSC_101679.sdf",
+    "…"
+  ],
+  "notes": [
+    "Ionised in place on 2026-12-02 (ionised at pH 7.4 (ionisation ph-1 (2 Dec 2026))): 682 molecule file(s) changed charge state, 1980 were already in it"
+  ],
+  "prepared": {
+    "on": "2026-11-04",
+    "settings": {
+      "num_conformers": 10,
+      "regenerate_all": false,
+      "uniform_conformers": false
+    },
+    "result": {
+      "total": 2662,
+      "converted": 0,
+      "failed": [],
+      "desalted": 0,
+      "stereo_expanded": 0,
+      "notes": [],
+      "repaired": 0,
+      "copied_unparsed": 0,
+      "topped_up": 0,
+      "truncated": 0,
+      "top_up_failed": 0
+    },
+    "prepare_ligands_sha256": "a406c9d99d39954a4ece4346dd4e8a27879d68af53185deaac87d93c6958329e",
+    "rdkit_version": "2025.09.3",
+    "charge_state": "ionised at pH 7.4 (ionisation ph-1 (2 Dec 2026))",
+    "ionised_in_place": {
+      "on": "2026-12-02",
+      "charge_state": "ionised at pH 7.4 (ionisation ph-1 (2 Dec 2026))",
+      "ionization_version": "ph-1 (2 Dec 2026)",
+      "files_ionised": 682,
+      "files_unchanged": 1980,
+      "files_left_as_they_were": []
+    }
+  }
+}

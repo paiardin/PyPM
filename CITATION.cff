@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use PyPM, please cite it as below, together with PharmacoNet."
+title: "PyPM: a PyMOL plugin for deep learning-based pharmacophore modeling and virtual screening"
+type: software
+version: 2.5.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/paiardin/PyPM"
+authors:
+  - family-names: Lustrino
+    given-names: Elisa
+    affiliation: "Department of Biochemical Sciences, Sapienza University of Rome"
+  - family-names: Rosignoli
+    given-names: Serena
+    affiliation: "Department of Life Sciences, University of Modena and Reggio Emilia"
+  - family-names: Paiardini
+    given-names: Alessandro
+    affiliation: "Department of Biochemical Sciences, Sapienza University of Rome"
+references:
+  - type: article
+    title: "PharmacoNet: deep learning-guided pharmacophore modeling for ultra-large-scale virtual screening"
+    authors:
+      - family-names: Seo
+        given-names: Seonghwan
+      - family-names: Kim
+        given-names: "Woo Youn"
+    journal: "Chemical Science"
+    year: 2024
+    volume: 15
+    doi: 10.1039/D4SC04854G

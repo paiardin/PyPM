@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+PyPMNet_plugin/catalogs/*/molecules/
+PyPMNet_plugin/src/pmnet/weights/model.tar
+PyPMNet_plugin/Results/

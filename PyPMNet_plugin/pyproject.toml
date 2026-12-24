@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharmaconet"
+version = "2.1.2"
+description = "PharmacoNet: Open-Source Software for Protein-based Pharmacophore Modeling and Virtual Screening"
+authors = [{ name = "Seonghwan Seo", email = "shwan0106@kaist.ac.kr" }]
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.13"
+classifiers = [
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Development Status :: 4 - Beta",
+  "Operating System :: OS Independent",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12"
+]
+# Runtime dependencies actually imported by the plugin.
+# NOTE for the PyMOL plugin: numpy and PyQt5 ship with every PyMOL, so the in-app
+# installer (dependencies.py) never installs them; scipy, tqdm, openbabel and
+# biopython usually do too, and are installed only where they are missing.
+# torch is no longer capped: the bundled checkpoint is loaded with
+# weights_only=False (src/pmnet/module.py), and newer torch releases are what
+# bring kernels for newer GPUs. For laptops, install the CPU-only build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+dependencies = [
+  "torch>=1.13.0",
+  "numpy<=1.26.4",
+  "omegaconf>=2.3.0",
+  "molvoxel>=0.2.0,<0.3",  # the PyPI 0.1.x releases lack the Voxelizer symbol the parser imports
+  "tqdm",
+  # chem&bioinfo
+  "openbabel-wheel==3.1.1.20",
+  "biopython>=1.83",
+]
+[project.optional-dependencies]
+# Numba is a pure speed-up: graph matching and voxelization fall back to NumPy
+# when it is absent, so it is optional rather than required.
+fast = [
+  "numba>=0.59",
+]
+# gdown is only used to auto-download the model weights when they are missing;
+# the plugin ships the weights, and download_weight.py pip-installs gdown on
+# demand, so it is not a hard dependency.
+weights = [
+  "gdown>=5.1.0",
+]
+# Linting only; not needed at runtime.
+lint = [
+  "ruff>=0.8.4",
+]
+appl = [
+  "torch>=2.3.1",
+  "torch-geometric>=2.4.0",
+  "torch-scatter>=2.1.2",
+  "torch-sparse>=0.6.18",
+  "torch-cluster>=1.6.3",
+]
+dev = [
+  "torch>=2.3.1",
+  "torch-geometric>=2.4.0",
+  "torch-scatter>=2.1.2",
+  "torch-sparse>=0.6.18",
+  "torch-cluster>=1.6.3",
+  "wandb",
+  "tensorboard",
+]
+[project.urls]
+Repository = "https://github.com/SeonghwanSeo/PharmacoNet"
+
+# CODING
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "T203",]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "F401", # imported but unused
+    "E402", # Module level import not at top of file
+]
+
+[tool.basedpyright]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
+include = ["src/"]
