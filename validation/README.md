@@ -39,3 +39,5 @@ the ones used for the analyses; their paths are relative to a working folder and
 The binding site must contain neither an organic small molecule nor a peptide. ACE: 1O8A (4APH contains
 angiotensin II). PPARalpha: 9IWJ (6KAX contains palmitic acid). CDK6: 1BLX, chain A only (the chain of
 p19INK4d, which occupies part of the site, was removed).
+## Sources and licenses
+Structures: Protein Data Bank (CC0) and AlphaFold Protein Structure Database (CC BY 4.0). Drug-target pairs: ChEMBL (CC BY-SA 3.0). Molecules: e-Drug3D release 2118 (CC BY 4.0, 10.5281/zenodo.17063565).
